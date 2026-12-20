@@ -1,0 +1,539 @@
+% !TeX program = xelatex
+% CST-6 第一套试题册。UTF-8，XeLaTeX，A4，建议沿长边双面打印。
+% 直接编译本文件即可。使用 Windows 系统自带的宋体、黑体、楷体、
+% Times New Roman 和 Consolas。版心和文字块的坐标单位为毫米。
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,noheadfoot]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=windows]{ctex}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{fancyvrb}
+\usepackage[absolute,overlay]{textpos}
+\usepackage[unicode,hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={大学计算机六级考试（CST-6）试题册 · 第一套},
+  pdfauthor={CST-6},pdfsubject={娱乐模拟卷　考试时间 130 分钟}}
+\setmainfont{Times New Roman}
+\newfontfamily\markstar{simhei.ttf}
+\setmonofont{Consolas}[Ligatures=NoCommon,Scale=0.98]
+% 保留复制代码时的原始 ASCII 字符，尤其是减号和箭头。
+\XeTeXgenerateactualtext=1
+\pagestyle{empty}
+\textblockorigin{0mm}{0mm}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\xeCJKsetup{PunctStyle=quanjiao}
+\emergencystretch=1.5em
+\newcommand{\sz}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\txt}{\sz{11.65}{16.3}}
+\newcommand{\ttx}[1]{{\ttfamily #1}}
+\newcommand{\blank}[1]{\mbox{\kern.12em\rlap{\raisebox{-.19em}{\rule{3.75em}{.45bp}}}\makebox[3.75em][c]{#1}\kern.12em}}
+\newenvironment{area}[3]{\begin{textblock*}{#3mm}(#1mm,#2mm)%
+  \txt\parindent=0pt\parskip=0pt\ignorespaces}{\par\end{textblock*}}
+\newenvironment{bodyat}[1]{\begin{area}{31.75}{#1}{146.50}}{\end{area}}
+\newcommand{\centerat}[2]{\begin{bodyat}{#1}\centering #2\par\end{bodyat}}
+\newcommand{\numpar}[2]{\par\hangindent=1.52em\hangafter=1\noindent
+  \makebox[1.52em][l]{#1.}#2\par}
+\newcommand{\ptext}[1]{\par\noindent\hspace*{2em}#1\par}
+\newcommand{\nextleaf}{\null\clearpage}
+\newcommand{\leaf}[2]{%
+  \pdfbookmark[0]{#2}{sheet#1}%
+  \begin{bodyat}{272.8}\raggedleft\sz{11.6}{13}6-{}-#1\par\end{bodyat}}
+\newcommand{\major}[4]{%
+  \begin{bodyat}{#1}\sz{14.5}{18}\heiti
+    \hbox to \linewidth{第#2部分\hfil\makebox[0pt][r]{（#4 分钟）}}\end{bodyat}%
+  \centerat{#1}{\sz{14.5}{18}\heiti #3}}
+\newcommand{\secfont}{\heiti\sz{12}{16.3}}
+\newcommand{\instr}[1]{{\bfseries 答题要求：}#1\par}
+\newcommand{\lead}[2]{\begin{bodyat}{#1}\bfseries #2\par\end{bodyat}}
+\newcommand{\qnum}[1]{\makebox[8mm][l]{#1.}}
+\newcommand{\choice}[2]{#1)\enspace #2}
+\newcommand{\four}[5]{\par\noindent\qnum{#1}%
+  \makebox[.235\linewidth][l]{\choice{A}{#2}}%
+  \makebox[.235\linewidth][l]{\choice{B}{#3}}%
+  \makebox[.235\linewidth][l]{\choice{C}{#4}}%
+  \choice{D}{#5}\par}
+\newcommand{\rowat}[6]{\begin{bodyat}{#1}\sz{11.95}{16.3}\four{#2}{#3}{#4}{#5}{#6}\end{bodyat}}
+\newcommand{\stackat}[6]{\begin{bodyat}{#1}\sz{11.65}{16.9}%
+  \qnum{#2}\choice{A}{#3}\\%
+  \hspace*{8mm}\choice{B}{#4}\\%
+  \hspace*{8mm}\choice{C}{#5}\\%
+  \hspace*{8mm}\choice{D}{#6}\end{bodyat}}
+\newcommand{\ask}[2]{\par\hangindent=1.72em\hangafter=1\noindent
+  \makebox[1.72em][l]{#1.}#2\par}
+\newcommand{\ansline}[2]{\par\hangindent=3.08em\hangafter=1\noindent
+  \hspace*{1.72em}\makebox[1.36em][l]{#1)}#2\par}
+\newcommand{\ansfour}[4]{\par\noindent\hspace*{1.72em}%
+  \makebox[.235\linewidth][l]{\choice{A}{#1}}%
+  \makebox[.235\linewidth][l]{\choice{B}{#2}}%
+  \makebox[.235\linewidth][l]{\choice{C}{#3}}%
+  \choice{D}{#4}\par}
+\newcommand{\anstwo}[2]{\par\noindent\hspace*{1.72em}%
+  \makebox[.48\linewidth][l]{#1}#2\par}
+\newcommand{\cell}[2]{\makebox[#1mm][l]{#2}}
+\newcommand{\slot}[4]{\cell{40}{#1}\cell{33}{#2}\cell{33}{#3}#4\par}
+\newcommand{\csize}{\sz{9.52}{11.2}}
+\newcommand{\rsize}{\sz{10.1}{12.0}}
+\newcommand{\tsize}{\sz{11.2}{14}}
+\fvset{fontfamily=tt,formatcom=\relax,fontsize=\rsize,xleftmargin=0pt,listparameters={\topsep=0pt\partopsep=0pt\parskip=0pt}}
+\begin{document}
+% ====== 封面 ======
+\pdfbookmark[0]{大学计算机六级考试　试题册}{front}
+\begin{area}{33.65}{20.05}{41.8}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[line width=.85bp] (20.7,10.5) ellipse (20.45 and 10.25);
+  \node[inner sep=0pt] at (20.7,10.3) {\sz{22.8}{25}C\kern.25em S\kern.25em T};
+\end{tikzpicture}
+\end{area}
+\begin{area}{132}{27.5}{44.9}\raggedleft\heiti\sz{15}{18}机密\mbox{\markstar ★}启用前\par\end{area}
+\centerat{59.4}{\heiti\sz{22.6}{26}\makebox[100mm][s]{大\hfill 学\hfill 计\hfill 算\hfill 机\hfill 六\hfill 级\hfill 考\hfill 试}}
+\centerat{74.65}{\bfseries\sz{11.9}{15.4}COLLEGE COMPUTER SCIENCE TEST\\—\enspace Band Six\enspace —}
+\centerat{94.1}{\heiti\sz{15}{17}试\kern.45em 题\kern.45em 册}
+\begin{bodyat}{102.25}
+\hrule width 146.5mm height .85bp \vskip .7bp \hrule width 146.5mm height 2.05bp \vskip .7bp \hrule width 146.5mm height .85bp
+\end{bodyat}
+\centerat{112.7}{\sz{13.8}{16}敬\kern.5em 告\kern.5em 考\kern.5em 生}
+\begin{bodyat}{122.45}
+\sz{11.65}{15.45}
+{\bfseries 一、在答题前，请认真完成以下内容：}\par
+\numpar{1}{请检查试题册和答题卡的印刷质量。如有缺页、漏印或字迹不清等情况，请及时向监考员反映，确认无误后完成以下两点要求。}
+\numpar{2}{请将姓名和准考证号填写在试题册背面相应位置，并核对试题册与答题卡的考试科目是否一致。试做时可用两张白纸代替答题卡。}
+\numpar{3}{请在答题卡 1 和答题卡 2 指定位置用黑色签字笔填写准考证号、姓名和学校名称，并用 HB-2B 铅笔将对应准考证号的信息点涂黑。}
+{\bfseries 二、在考试过程中，请注意以下内容：}\par
+\numpar{1}{所有题目必须在答题卡上规定位置作答，在试题册上或答题卡上非规定位置的作答一律无效。}
+\numpar{2}{请在规定时间内依次完成程序设计、听力、程序阅读与综合理解、翻译各部分考试。作答程序设计期间不得翻阅该试题册。听力录音播放完毕后，请立即停止作答，监考员将立即收回答题卡 1，得到监考员指令后方可继续作答。}
+\numpar{3}{程序设计题印在试题册背面。程序设计和听力在答题卡 1 上作答，其余部分在答题卡 2 上作答。主观题须用黑色签字笔作答。}
+\numpar{4}{第 1 至 55 题均为单选题，错选、不选或多选不得分。请用 HB-2B 铅笔填涂，修改时须用橡皮擦净。第 26 至 45 题请注意各节选项的使用规则。}
+{\bfseries 三、以下情况按违规处理：}\par
+\numpar{1}{未按规定填写或填涂个人信息，折叠或毁损答题卡导致无法评卷。}
+\numpar{2}{未按规定翻阅试题册、提前阅读试题、提前或在收答题卡期间作答。}
+\numpar{3}{考试期间使用编译器、调试器或人工智能辅助工具。}
+\numpar{4}{考试期间在非听力考试时间佩戴耳机。}
+\end{bodyat}
+\centerat{253.8}{\kaishu\sz{11.6}{14}全国大学计算机四、六级考试委员会}
+\centerat{263.5}{\sz{9.4}{11}（第一套\quad 娱乐模拟卷\quad 130 分钟\quad 出题人：lldb）}
+\nextleaf
+
+% ====== 6--1　听力 A 节 ======
+\leaf{1}{第二部分　听力 A、B 节}
+\major{27}{二}{听\kern.45em 力}{30}
+\begin{bodyat}{41.8}
+{\secfont A 节}\par
+\instr{在本节中，你将听到两段 C 语言程序。每段程序播放结束后，将提出四个问题。程序及问题均只播放一遍。请从每题所给的四个选项中选出最佳答案。请在答题卡 1 上相应题号的位置把所选字母中间划一道横线。}
+\end{bodyat}
+\lead{72.8}{根据你听到的第一段程序回答第 1 至 4 题。}
+\rowat{87}{1}{1}{2}{3}{5}
+\rowat{105}{2}{1 次}{2 次}{3 次}{4 次}
+\rowat{123}{3}{3}{4}{8}{9}
+\rowat{141}{4}{11}{17}{18}{23}
+\lead{161.7}{根据你听到的第二段程序回答第 5 至 8 题。}
+\rowat{174}{5}{3}{6}{7}{12}
+\rowat{190}{6}{2 个}{3 个}{4 个}{5 个}
+\rowat{206}{7}{\ttx{1101}}{\ttx{1011}}{\ttx{11010}}{\ttx{01101}}
+\rowat{222}{8}{$\Theta(1)$}{$\Theta(n)$}{$\Theta(\log n)$}{$\Theta(n^2)$}
+\begin{bodyat}{237.5}
+{\secfont B 节}\par
+\instr{在本节中，你将听到一棵二叉树的两种遍历序列和一幅带权无向图的边表。每段材料后将提出三个或四个问题。{\bfseries 每种遍历序列、每条边及每个问题均只播放一遍。}请从每题所给的四个选项中选出最佳答案，并在答题卡 1 上作答。}
+\end{bodyat}
+\nextleaf
+% ====== 6--2　听力 B 节及第一段对话 ======
+\leaf{2}{听力 B 节（续）、C 节}
+
+\lead{26.6}{根据你听到的二叉树回答第 9 至 11 题。}
+\rowat{36.3}{9}{D}{H}{F}{G}
+\rowat{47.1}{10}{2}{3}{4}{5}
+\stackat{57.9}{11}{D\quad E\quad H\quad B\quad F\quad G\quad C\quad A}{H\quad E\quad D\quad B\quad F\quad G\quad C\quad A}{D\quad H\quad E\quad B\quad G\quad F\quad C\quad A}{D\quad H\quad E\quad B\quad F\quad G\quad C\quad A}
+\lead{87.3}{根据你听到的带权无向图回答第 12 至 15 题。}
+\rowat{97.2}{12}{B}{C}{T}{A}
+\rowat{108.0}{13}{9}{10}{11}{13}
+\rowat{118.8}{14}{8}{9}{10}{11}
+\rowat{129.6}{15}{S—B}{B—C}{A—C}{C—T}
+\begin{bodyat}{142.6}
+{\secfont C 节}\par
+\instr{在本节中，你将听到两段企业开发小组的对话和一段学术会议报告。每段材料后将提出三个或四个问题。材料及问题均只播放一遍。请从每题所给的四个选项中选出最佳答案，并在答题卡 1 上作答。}
+\end{bodyat}
+\lead{170.5}{根据你听到的第一段对话回答第 16 至 18 题。}
+\stackat{179.6}{16}{已经在所有校区部署了新的打印服务。}{已经更换了出现故障的打印机。}{已在试点校区暂停客户端的自动重试。}{已将每项任务的最大打印份数改为一份。}
+\stackat{207.5}{17}{用户可能有意将同一份文件提交两次。}{不同型号的打印机使用不同的文件格式。}{文件上传结束前无法得知文件长度。}{服务端只保存任务编号，不保存文件内容。}
+\stackat{235.0}{18}{每次重试都换用一个新编号。}{延长超时时间，并允许无限次重试。}{一分钟内拒绝同一用户的所有新任务。}{同一次提交沿用同一编号，由数据库限制重复建单。}
+\nextleaf
+% ====== 6--3　第二段对话、会议报告 ======
+\leaf{3}{听力 C 节（续）}
+\lead{26.6}{根据你听到的第二段对话回答第 19 至 21 题。}
+\stackat{37}{19}{采集站在发送前截去了报文末尾的数据。}{新网关按相反的字节顺序解释了长度字段。}{消息队列将相邻两条报文合并在了一起。}{监控页面把字节数当成了字符数。}
+\stackat{69}{20}{它们都恰好占满了接收缓冲区。}{它们都触发了旧版协议的兼容分支。}{它们的长度都可以用一个字节表示。}{它们的长度字段交换两个字节后保持不变。}
+\stackat{101}{21}{立即恢复全量发布，后续再补测试。}{给全部采集站升级固件，统一改用小端序。}{先用历史报文验证修复，再在一条线路上试运行。}{将接收缓冲区扩大一倍，观察告警是否消失。}
+\lead{134.5}{根据你听到的学术会议报告回答第 22 至 25 题。}
+\stackat{145}{22}{一次查询必须等到所有分片都返回结果。}{每个分片必须按编号依次执行。}{协调器要等到两份副本的计算结果完全一致。}{用户发出的请求必须先写入磁盘。}
+\rowat{176.9}{23}{2\%}{3\%}{8\%}{5\%}
+\stackat{191.5}{24}{备份请求和原请求使用了不同的排序算法。}{同机架的两个副本可能同时受到网络拥塞影响。}{跨机架传输减少了需要查询的分片数。}{机架内的副本需要额外进行结果校验。}
+\stackat{223.5}{25}{高负载下应收紧备份预算，必要时停发备份。}{高负载下应为每个分片同时启动两个副本。}{只要备份先返回，就能保证整次查询提前结束。}{只要平均延迟下降，就可以取消负载监测。}
+\begin{bodyat}{258.7}\centering\bfseries\sz{10.7}{14.5}
+听力考试结束。请立即停止作答，待监考教师收回答题卡 1 后继续考试。
+\end{bodyat}
+\nextleaf
+
+% ====== 6--4　选词填空 ======
+\leaf{4}{第三部分　程序阅读与综合理解 A 节}
+\major{26.6}{三}{程序阅读与综合理解}{40}
+\begin{bodyat}{41.6}
+{\secfont A 节}\par
+\instr{下面的短文有 10 个空。请从词库中为每个空选出最恰当的一个术语。{\bfseries 每个选项限用一次。} 请将所选字母填入答题卡 2 的相应位置。}
+\end{bodyat}
+\centerat{64.8}{\heiti\sz{12.5}{16}早上八点的最后一个座位}
+\begin{bodyat}{74}
+\sz{11.65}{19.15}
+\ptext{早上八点整，图书馆开放自习座位预约。小陈在浏览器中输入预约系统的网址。本机没有可用的域名解析缓存，浏览器也没有可复用的连接。系统首先通过 \blank{26} 将域名解析为 IP 地址。浏览器随后新建一条 TCP 连接。客户端与服务器依次交换 SYN、SYN+ACK 和 ACK，完成 \blank{27}。}
+\ptext{预约页面的一段数据在传输途中丢失。发送方采用经典 TCP Reno，在收到针对同一序号的第三个重复确认后，尚未等到超时就重新发送了缺失的报文段。这一机制称为 \blank{28}。}
+\ptext{服务器收到预约请求后，开始扫描按座位编号连续存储的状态数组。访问一个元素后，接下来很可能访问它附近的元素，体现了 \blank{29}。与此相比，循环中同一条指令刚被执行过，不久又会被执行，体现了 \blank{30}。}
+\ptext{处理器先在专门缓存虚拟页号到物理页框号映射的 \blank{31} 中查找地址转换信息。一次查找未命中后，硬件继续查询页表，发现所需的合法页面尚未调入内存，于是触发 \blank{32}。操作系统将页面调入内存后，相关指令重新执行。}
+\ptext{此时小陈和小李同时选中了 425 号座位。为防止同一座位在同一时段出现两条预约记录，数据库对「座位号、日期、时段」三列的组合设置了 \blank{33}。系统还要求，写入预约记录和扣减当天的预约额度两项操作必须全部成功或全部撤销。这体现了事务的 \blank{34}。即使在提交成功后服务器立即断电，重启恢复时仍应保留这次提交的结果。这体现了事务的 \blank{35}。}
+\end{bodyat}
+\begin{bodyat}{207}
+\setlength{\fboxsep}{2mm}\setlength{\fboxrule}{.48bp}
+\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\sz{11.5}{26}
+\slot{A) 时间局部性}{B) 慢启动}{C) 原子性}{D) 快表（TLB）}
+\slot{E) 互斥锁}{F) 快速重传}{G) 持久性}{H) 缺页异常}
+\slot{I) 隔离性}{J) DNS}{K) 空间局部性}{L) 外键约束}
+\slot{M) 直接存储器访问}{N) 三次握手}{O) 页目录}{P) 唯一约束}
+\slot{Q) 拥塞避免}{R) 一致性}{S) DHCP}{T) 高速缓存行}
+\end{minipage}}
+\end{bodyat}
+\nextleaf
+
+% ====== 6--5　程序与结果匹配，按先左后右的顺序读题 ======
+\leaf{5}{程序阅读与综合理解 B 节}
+\begin{bodyat}{25.8}
+{\secfont B 节}\par
+\sz{10.8}{14}
+\instr{以下 10 个程序片段彼此独立。请为每段程序选择一个运行结果。选项可以重复使用。若程序按 C17 标准具有未定义行为，请选择 {\bfseries P}，即使它在你使用过的计算机上每次都输出同一个数。}
+\ptext{第 43、45 题给出完整的函数定义。其余各片段均位于 \ttx{main} 函数内，已包含 \ttx{<stdio.h>} 和 \ttx{<string.h>}。本节机器的 \ttx{char}、\ttx{short}、\ttx{int} 分别占 1、2、4 字节，其对齐要求分别为 1、2、4 字节。结构体按声明顺序自然对齐，仅插入满足对齐所需的最少填充字节。}
+\end{bodyat}
+\begin{area}{31.75}{67}{69.5}
+\sz{11.3}{13}36.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+int a[2][3] = {{1, 3, 5}, {6, 7, 9}};
+int (*p)[3] = a;
+printf("%d", *(*(p + 1) + 1) - **p);
+\end{Verbatim}
+\end{area}
+\begin{area}{31.75}{91}{69.5}
+\sz{11.3}{13}37.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+#define SQUARE(x) x * x
+printf("%d", SQUARE(2 + 3));
+\end{Verbatim}
+\end{area}
+\begin{area}{31.75}{113}{69.5}
+\sz{11.3}{13}38.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+unsigned x = 0xB4;
+int k = 0;
+while (x) {
+    x &= x - 1;
+    ++k;
+}
+printf("%d", k);
+\end{Verbatim}
+\end{area}
+\begin{area}{31.75}{153}{69.5}
+\sz{11.3}{13}39.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+char s[] = "CST\0Six";
+printf("%zu", sizeof s - strlen(s));
+\end{Verbatim}
+\end{area}
+\begin{area}{31.75}{176}{69.5}
+\sz{11.3}{13}40.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+struct Record {
+    char flag;
+    int id;
+    short score;
+};
+printf("%zu", sizeof(struct Record));
+\end{Verbatim}
+\end{area}
+\begin{area}{31.75}{211}{69.5}
+\sz{11.3}{13}41.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+int x = 0, y = 2;
+int z = (x++ && ++y) || (y-- == 2);
+printf("%d", x + y + z);
+\end{Verbatim}
+\end{area}
+\begin{area}{108.75}{67}{69.5}
+\sz{11.3}{13}42.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+int s = 1;
+switch (s) {
+    case 1: s += 2;
+    case 2: s *= 3; break;
+    default: s = 0;
+}
+printf("%d", s);
+\end{Verbatim}
+\end{area}
+\begin{area}{108.75}{103}{69.5}
+\sz{11.3}{13}43.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+int f(int n) {
+    static int k = 0;
+    k += n;
+    return k;
+}
+
+int main(void) {
+    int a = f(2);
+    int b = f(3);
+    printf("%d", a + b);
+    return 0;
+}
+\end{Verbatim}
+\end{area}
+\begin{area}{108.75}{160}{69.5}
+\sz{11.3}{13}44.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+int i = 1;
+printf("%d", i++ + i);
+\end{Verbatim}
+\end{area}
+\begin{area}{108.75}{178}{69.5}
+\sz{11.3}{13}45.\par
+\vspace{.65mm}
+\begin{Verbatim}[fontsize=\csize]
+int inc(int x)   { return x + 1; }
+int twice(int x) { return 2 * x; }
+
+int main(void) {
+    int (*op[])(int) = {inc, twice};
+    int x = 1;
+    for (int i = 0; i < 3; ++i)
+        x = op[i & 1](x);
+    printf("%d", x);
+    return 0;
+}
+\end{Verbatim}
+\end{area}
+\begin{bodyat}{234}
+\setlength{\fboxsep}{2.2mm}\setlength{\fboxrule}{.48bp}
+\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\sz{11.6}{19.2}
+\slot{A) 0}{B) 1}{C) 2}{D) 3}
+\slot{E) 4}{F) 5}{G) 6}{H) 7}
+\slot{I) 8}{J) 9}{K) 10}{L) 11}
+\slot{M) 12}{N) 16}{O) 24}{P) 未定义行为}
+\end{minipage}}
+\end{bodyat}
+\nextleaf
+
+% ====== 6--6　仔细阅读，材料一 ======
+\leaf{6}{程序阅读与综合理解 C 节　材料一}
+\begin{bodyat}{26}
+\sz{11.25}{15.0}
+{\secfont C 节}\par
+\instr{本节有两篇材料。每篇材料后有五个问题。请根据材料内容，从每题所给的四个选项中选出最佳答案。}
+\vspace{3mm}
+{\heiti 材料一}\par
+{\bfseries 根据下列程序回答第 46 至 50 题。}\par
+\vspace{2mm}
+\ptext{某监测系统每秒记录一次请求量。工程师交接项目时留下了下面的函数，函数名和注释在导出时丢失。已知 $1 \leq k \leq n \leq 100000$，数组 \ttx{x} 和工作数组 \ttx{q} 的长度均为 \ttx{n}，输出数组 \ttx{y} 的长度为 \ttx{n - k + 1}。三个数组互不重叠，下标均从 0 开始。\ttx{q[l..r)} 表示下标从 \ttx{l} 到 \ttx{r-1} 的有效区间。}
+\vspace{2.4mm}
+\begin{Verbatim}[xleftmargin=7mm]
+void process(const int x[], int n, int k, int q[], int y[]) {
+    int l = 0, r = 0;
+    for (int i = 0; i < n; ++i) {
+        while (l < r && q[l] <= i - k)
+            ++l;
+        while (l < r && x[q[r - 1]] <= x[i])
+            --r;
+        q[r++] = i;
+        if (i >= k - 1)
+            y[i - k + 1] = q[l];
+    }
+}
+\end{Verbatim}
+\vspace{2mm}
+\ptext{第 47、48 题均取 \ttx{x = \{4, 2, 4, 3, 1, 5\}}，\ttx{n = 6}，\ttx{k = 3}。}
+\vspace{3.4mm}
+\sz{11.15}{14.65}
+\ask{46}{第一个 \ttx{while} 循环的主要作用是什么？}
+\ansline{A}{删除所有小于当前观测值的元素。}
+\ansline{B}{删除已不在当前窗口内的下标。}
+\ansline{C}{保证数组 \ttx{q} 的下标从 0 重新开始。}
+\ansline{D}{提前为下一个窗口写入结果。}
+\vspace{2.7mm}
+\ask{47}{当 \ttx{i = 4} 的这一轮执行完毕时，\ttx{q[l..r)} 依次存放什么？}
+\ansfour{4，3，1}{0，2，3，4}{2，3，4}{4，3，2}
+\vspace{2.7mm}
+\ask{48}{如果只把第二个 \ttx{while} 中的 \ttx{<=} 换成 \ttx{<}，输出数组会发生什么变化？}
+\anstwo{A)\enspace 仅 \ttx{y[0]} 从 2 变为 0。}{B)\enspace 仅 \ttx{y[0]} 从 0 变为 2。}
+\anstwo{C)\enspace 所有输出都保持不变。}{D)\enspace 最后一个输出从 5 变为 4。}
+\vspace{2.7mm}
+\ask{49}{对于任意合法的 \ttx{k}，下列哪一项正确说明了原函数的最坏时间复杂度？}
+\ansline{A}{$\Theta(n^2)$，因为一个循环体中嵌套了两个循环。}
+\ansline{B}{$\Theta(n\log n)$，因为有效区间始终有序。}
+\ansline{C}{$\Theta(k)$，因为只有一个窗口需要保留。}
+\ansline{D}{$\Theta(n)$，因为每个下标只进入一次，至多被移除一次。}
+\vspace{2.7mm}
+\ask{50}{假如要为原函数恢复一行注释，下列哪一项最准确？}
+\ansline{A}{依次输出每个长度为 \ttx{k} 的窗口中的最大值。}
+\ansline{B}{依次输出每个窗口中最早出现的最大值的原数组下标。}
+\ansline{C}{依次输出每个窗口中最后出现的最大值的原数组下标。}
+\ansline{D}{依次输出每个窗口中最后出现的最小值的原数组下标。}
+\end{bodyat}
+\nextleaf
+% ====== 6--7　仔细阅读，材料二 ======
+\leaf{7}{程序阅读与综合理解 C 节　材料二}
+\begin{bodyat}{26}
+\sz{11.05}{14.45}
+{\heiti\sz{11.8}{15}材料二}\par
+{\bfseries 根据下列材料回答第 51 至 55 题。}\par
+\vspace{2mm}
+\ptext{某在线评测系统用一个容量为 2 的先进先出队列传递程序。一个接收线程按 A、B、C 的顺序各提交一次程序，两个评测线程分别反复执行 \ttx{worker}。队列初始为空，三个信号量的初值如下。}
+\vspace{1.6mm}
+{\centering\ttfamily empty = 2\qquad full = 0\qquad mutex = 1\par}
+\vspace{1.6mm}
+\ptext{\ttx{P(s)} 在 \ttx{s} 大于 0 时将其减 1 并返回，否则等待。\ttx{V(s)} 将 \ttx{s} 加 1，并在有等待者时唤醒其中一个。信号量操作是原子的。\ttx{judge} 在队列外运行，耗时因程序而异。\ttx{publish} 原子地追加一条评测结果。除题目明确修改的部分外，代码均保持如下顺序。}
+\vspace{2.2mm}
+\begin{Verbatim}[xleftmargin=8mm]
+submit(x):                    worker():
+    P(empty)                      repeat forever:
+    P(mutex)                          P(full)
+    enqueue(x)                        P(mutex)
+    V(mutex)                          x = dequeue()
+    V(full)                           V(mutex)
+                                      V(empty)
+                                      result = judge(x)
+                                      publish(result)
+\end{Verbatim}
+\vspace{3.2mm}
+\sz{10.7}{14.75}
+\ask{51}{接收线程已完成 A、B 两次提交，尚未开始提交 C。两个评测线程均未运行。此时 \ttx{(empty, full, mutex)} 的值为多少？}
+\ansfour{(0, 2, 1)}{(2, 0, 1)}{(0, 2, 0)}{(1, 1, 1)}
+\vspace{2.4mm}
+\ask{52}{接上题，某个评测线程刚取出 A 并执行完 \ttx{V(mutex)}，还没有执行 \ttx{V(empty)}。其他线程在此期间没有运行。此刻若接收线程提交 C，会怎样？}
+\ansline{A}{立即入队，因为队列已有一个空位。}
+\ansline{B}{在 \ttx{P(mutex)} 处等待，因为 A 尚未评测完成。}
+\ansline{C}{覆盖刚取出的 A，导致 A 的结果丢失。}
+\ansline{D}{在 \ttx{P(empty)} 处等待，直到有线程归还空位许可。}
+\vspace{2.4mm}
+\ask{53}{在原程序中，哪一种情况可能出现？}
+\ansline{A}{B 比 A 先出队。}
+\ansline{B}{B 比 A 先发布评测结果。}
+\ansline{C}{C 在 A 和 B 均未出队时完成入队。}
+\ansline{D}{两个评测线程都从队列中取出了同一次提交的 A。}
+\vspace{2.4mm}
+\ask{54}{若仅将 \ttx{submit} 开头两行交换为先 \ttx{P(mutex)} 再 \ttx{P(empty)}，哪一种情况可能导致死锁？}
+\ansline{A}{队列空时，两个评测线程都在等待 \ttx{full}。}
+\ansline{B}{队列未满时，接收线程获得 \ttx{mutex} 后取得了空位许可。}
+\ansline{C}{队列已满时，接收线程持有 \ttx{mutex} 等待空位，评测线程等待 \ttx{mutex} 才能出队。}
+\ansline{D}{两个评测线程在队列外同时执行 \ttx{judge}。}
+\vspace{2.4mm}
+\ask{55}{产品经理要求用户看到的结果严格按提交顺序发布，同时保留两个评测线程并行执行 \ttx{judge} 的能力。哪种修改满足要求？}
+\ansline{A}{提交时分配递增序号，完成后按序号暂存结果，由发布线程依序发布。}
+\ansline{B}{将队列容量改为 1，其他代码不变。}
+\ansline{C}{只在每次调用 \ttx{publish} 前后加同一把互斥锁。}
+\ansline{D}{从出队前一直持有 \ttx{mutex}，直到该程序的结果发布完毕。}
+\end{bodyat}
+\nextleaf
+
+% ====== 6--8　翻译 ======
+\leaf{8}{第四部分　翻译}
+\major{26.6}{四}{翻\kern.45em 译}{30}
+\begin{bodyat}{41.5}
+\instr{请将下列 C 语言程序翻译成 x86-64 汇编语言。译文应结构完整、语义准确，并符合下列调用约定。请在答题卡 2 指定区域内作答。}
+\vspace{5.1mm}
+\ptext{一棵二叉树的高度定义为从根结点到最深叶结点的路径所含的结点数。空树的高度为 0。输入为合法的有限二叉树，树高可用 \ttx{int} 表示，栈空间充足。已包含定义 \ttx{NULL} 的头文件。}
+\vspace{4.3mm}
+\begin{Verbatim}[fontsize=\tsize,xleftmargin=9mm]
+struct Node {
+    int id;
+    struct Node *left;
+    struct Node *right;
+};
+
+int height(const struct Node *p) {
+    if (p == NULL)
+        return 0;
+
+    int left = height(p->left);
+    int right = height(p->right);
+    return 1 + (left > right ? left : right);
+}
+\end{Verbatim}
+\vspace{5.6mm}
+{\bfseries 作答要求}\par
+\vspace{1.25mm}
+\sz{11.0}{17.25}
+\numpar{1}{使用 Intel 语法和 System V AMD64 调用约定。仅需翻译 \ttx{height}，保留两处递归调用，无须翻译结构体声明或编写主程序。}
+\vspace{1.5mm}
+\numpar{2}{参数 \ttx{p} 由 \ttx{RDI} 传入，返回值通过 \ttx{EAX} 传出。指针占 8 字节。\ttx{id}、\ttx{left}、\ttx{right} 在结构体中的字节偏移依次为 0、8、16。}
+\vspace{1.5mm}
+\numpar{3}{递归调用可能改写 \ttx{RAX、RCX、RDX、RSI、RDI、R8～R11}。如使用 \ttx{RBX、RBP、\mbox{R12～R15}}，返回前须恢复其入口值。}
+\vspace{1.5mm}
+\numpar{4}{进入函数时 \ttx{RSP mod 16 = 8}。执行每条 \ttx{call} 指令之前，\ttx{RSP} 必须是 16 的倍数。返回前应恢复栈指针。}
+\vspace{1.5mm}
+\numpar{5}{请在译文中用简短注释标出{\bfseries 根结点指针}和{\bfseries 左子树高度}在递归调用期间的保存位置。}
+\vspace{5.2mm}
+{\bfseries 本部分无须使用第 9 至 11 题中的二叉树。}\par
+\end{bodyat}
+\centerat{254.5}{\sz{11.45}{14}（试题结束）}
+\nextleaf
+
+% ====== 封底　开考后首先作答的部分 ======
+\pdfbookmark[0]{第一部分　程序设计（封底）}{back}
+\centerat{27.7}{\heiti\sz{14.8}{19}未得到监考教师指令前，不得翻阅该试题册！}
+\major{49.6}{一}{程序设计}{30}
+\centerat{61.35}{\heiti\sz{12.55}{15.8}（请于正式开考后半小时内完成该部分，之后将进行听力考试）}
+\begin{bodyat}{70.3}
+\sz{11.1}{15.35}
+\instr{某高校的电子阅卷系统按阅卷教师的请求逐页加载答卷。为减少读取次数，系统在本地保留一个最多能存放 \ttx{capacity} 个不同页面的缓存。缓存采用最近最少使用（LRU）策略，初始时为空。}
+\ptext{每次请求一个页面时，系统按以下规则处理。}
+\numpar{1}{如果该页已在缓存中，记为一次命中，并将它更新为最近使用的页面。}
+\numpar{2}{如果该页不在缓存中，记为一次未命中。若缓存已满，先淘汰{\bfseries 距上次使用时间最久}的页面，再载入请求的页面。新载入的页面成为最近使用的页面。}
+\vspace{1.3mm}
+{\sz{10.72}{15.1}\ptext{请用 C 语言编写函数，按顺序处理 \ttx{pages[0]} 至 \ttx{pages[n-1]}，返回未命中的总次数。}}
+\vspace{1.7mm}
+\hspace*{2em}\underline{作答时须将下列函数定义的首行抄写在程序开头。}\par
+\vspace{1.55mm}
+\begin{Verbatim}[xleftmargin=7.75mm,fontsize=\tsize]
+int count_misses(const int pages[], int n, int capacity) {
+\end{Verbatim}
+\vspace{1.5mm}
+\ptext{已知 $0 \leq n \leq 10000$，$1 \leq \mathtt{capacity} \leq 64$，页号为 0 至 $10^9$ 之间的整数。允许每次请求顺序扫描缓存。只需完成该函数，无须编写 \ttx{main} 函数或处理输入输出。}
+\vspace{3.25mm}
+\sz{10.75}{15.2}
+{\bfseries 样例一}\quad \ttx{pages = \{1, 2, 3, 1, 4, 1, 2\}}\quad \ttx{n = 7}\quad \ttx{capacity = 3}\hfill 返回值为 5。\par
+\ptext{第 4 次请求命中页面 1。因此，第 5 次请求载入页面 4 时，应淘汰页面 2。}
+\vspace{2.45mm}
+{\bfseries 样例二}\quad \ttx{pages = \{0, 0, 0\}}\quad \ttx{n = 3}\quad \ttx{capacity = 1}\hfill 返回值为 1。\par
+\vspace{3.1mm}
+\ptext{监考人员不负责提供样例以外的测试数据。}
+\end{bodyat}
+\begin{bodyat}{185.2}
+\sz{11.6}{16}\centering
+$\Omega$\enspace 用黑色签字笔在答题卡 1 指定区域内作答程序设计题，在试题册上的作答无效！\par
+\end{bodyat}
+\begin{bodyat}{210.0}\heiti\sz{14.2}{17}请认真填写以下信息：\end{bodyat}
+\begin{area}{31.75}{220.4}{22}\sz{12.05}{15}准考证号：\end{area}
+\begin{area}{52.85}{217.9}{123}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[line width=.53bp] (0,0) rectangle (122.25,10.25);
+  \foreach \n in {1,...,14} {\draw[line width=.44bp] ({8.15*\n},0) -- ({8.15*\n},10.25);}
+\end{tikzpicture}
+\end{area}
+\begin{bodyat}{243.0}\sz{12.35}{15}姓名：\end{bodyat}
+\begin{bodyat}{256.1}\heiti\sz{14.4}{17}错填、未填以上信息，按违规处理！\end{bodyat}
+\nextleaf
+
+\end{document}
